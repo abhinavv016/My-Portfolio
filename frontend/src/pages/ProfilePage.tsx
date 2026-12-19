@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router";
 import Footer from "../components/Footer";
 import KnowledgePanel from "../components/KnowledgePanel";
 import { useStats } from "../context/StatsContext";
-import { ChevronLeft, ExternalLink } from "lucide-react";
+import { ChevronLeft, ExternalLink, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "../components/NavBar";
 import SearchResult from "../components/SearchResult";
@@ -21,7 +21,7 @@ interface ProfilePageProps {
 
 const ProfilePage = ({ id }: ProfilePageProps) => {
     const navigate = useNavigate();
-    const { profiles, isLive } = useStats();
+    const { profiles, isLive, loading, refresh } = useStats();
 
     const cp = profiles.find((p) => p.id === id) as any;
 
@@ -113,14 +113,25 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                             <p className="mt-3 text-[14px] text-[#4d5156] dark:text-[#bdc1c6]">
                                 {cp.description}
                             </p>
-                            <a
-                                href={cp.fullUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-[#1a73e8] dark:text-[#8ab4f8] hover:underline"
-                            >
-                                Visit profile on {cp.name} <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
+                            <div className="mt-3 flex items-center gap-4 flex-wrap">
+                                <a
+                                    href={cp.fullUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-[14px] text-[#1a73e8] dark:text-[#8ab4f8] hover:underline"
+                                >
+                                    Visit profile on {cp.name} <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => refresh()}
+                                    disabled={loading}
+                                    className="inline-flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-full border border-[#dadce0] dark:border-[#5f6368] text-[#3c4043] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition disabled:opacity-60"
+                                >
+                                    <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} />
+                                    Refresh stats
+                                </button>
+                            </div>
 
                             <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
                                 {facts.slice(0, 6).map((f) => (

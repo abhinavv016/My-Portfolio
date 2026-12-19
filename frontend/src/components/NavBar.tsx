@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import {
   Sun, Moon,
@@ -7,9 +8,12 @@ import {
 } from "lucide-react";
 import AbhinavLogo from "./AbhinavLogo";
 import SearchBar from "./SearchBar";
+import AppsMenu from "./AppsMenu";
+import ProfileMenu from "./ProfileMenu";
+import ResumeModal from "./ResumeModal";
+import ShareModal from "./ShareModal";
 import { useTheme } from "../context/ThemeContext";
 import { motion } from "framer-motion";
-import MyProfileImage from "/MyProfileImage.png";
 
 interface Tab {
   id: string;
@@ -34,6 +38,8 @@ interface NavbarProps {
 const Navbar = ({ query = "", activeTab = "all" }: NavbarProps) => {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
+  const [shareOpen, setShareOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   const buildTabHref = (tabId: string) => {
     const params = new URLSearchParams(location.search);
@@ -86,29 +92,23 @@ const Navbar = ({ query = "", activeTab = "all" }: NavbarProps) => {
             {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
           </button>
 
-          <button type="button" aria-label="Settings" className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043]">
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            aria-label="Share portfolio QR code"
+            title="Share & QR code"
+            className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors"
+          >
             <Share2 className="w-5 h-5" />
           </button>
 
-          <button aria-label="Apps" className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors">
-            <img
-              src="/icon.png"
-              alt="Apps"
-              className="w-6 h-6 object-contain"
-            />
-          </button>
-
-          <div className="relative p-[2px] rounded-full bg-conic from-[#4285F4] via-[#EA4335] to-[#34A853] flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95">
-            <div className="bg-background rounded-full p-[3px]">
-              <img
-                src={MyProfileImage}
-                alt="Abhinav's Profile"
-                className="w-8 h-8 rounded-full object-cover"
-              />
-            </div>
-          </div>
+          <AppsMenu />
+          <ProfileMenu onOpenResume={() => setResumeOpen(true)} />
         </div>
       </div>
+
+      <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
       <nav className="flex items-center gap-1 px-4 md:px-[88px] overflow-x-auto no-scrollbar text-[14px] text-[#5f6368] dark:text-[#bdc1c6]">
         {TABS.map((t) => {

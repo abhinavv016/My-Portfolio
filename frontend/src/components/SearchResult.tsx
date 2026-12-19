@@ -1,11 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { MoreVertical, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 interface Sitelink {
   label: React.ReactNode;
   url: string;
   download?: boolean;
+  onClick?: () => void;
 }
 
 interface SearchResultProps {
@@ -15,11 +17,14 @@ interface SearchResultProps {
   description: string;
   onTitleClick?: () => void;
   externalUrl?: string;
+  githubUrl?: string;
   date?: string;
   faviconLetter?: string;
   faviconColor?: string;
   delay?: number;
   sitelinks?: Sitelink[];
+  tags?: string[];
+  onTagClick?: (tag: string) => void;
 }
 
 const SearchResult: React.FC<SearchResultProps> = ({
@@ -29,11 +34,14 @@ const SearchResult: React.FC<SearchResultProps> = ({
   description,
   onTitleClick,
   externalUrl,
+  githubUrl,
   date,
   faviconLetter,
   faviconColor = "#4285F4",
   delay = 0,
   sitelinks = [],
+  tags = [],
+  onTagClick,
 }) => {
 
   const handleClick = (e: React.MouseEvent) => {
@@ -100,21 +108,73 @@ const SearchResult: React.FC<SearchResultProps> = ({
         {description}
       </p>
 
+      {/* Tech Stack Tags */}
+      {tags.length > 0 && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => onTagClick?.(tag)}
+              className="text-[12px] px-2.5 py-0.5 rounded-full bg-[#f1f3f4] dark:bg-[#303134] text-[#3c4043] dark:text-[#bdc1c6] hover:bg-[#e8f0fe] hover:text-[#1a73e8] dark:hover:bg-[#3c4043] dark:hover:text-[#8ab4f8] transition-colors"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Project Links (Live Demo + GitHub) */}
+      {githubUrl && (
+        <div className="mt-3 flex flex-wrap items-center gap-2.5">
+          {externalUrl && externalUrl !== githubUrl && (
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[12px] font-medium px-3 py-1 rounded-full bg-[#e8f0fe] dark:bg-[#1a73e8]/20 text-[#1a73e8] dark:text-[#8ab4f8] hover:underline transition"
+            >
+              Live Demo <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium px-3 py-1 rounded-full border border-[#dadce0] dark:border-[#5f6368] text-[#202124] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition"
+          >
+            <FaGithub className="w-3.5 h-3.5" />
+            <span>{externalUrl && externalUrl !== githubUrl ? "GitHub" : "View on GitHub"}</span>
+            <ExternalLink className="w-3 h-3 opacity-60" />
+          </a>
+        </div>
+      )}
+
       {/* Sitelinks Section (Ideal for Resume & Projects) */}
       {sitelinks.length > 0 && (
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
-          {sitelinks.map((link) => (
-            <div key={link.url} className="flex flex-col">
-              <a
-                href={link.url}
-                download={link.download ? "Abhinav_Chaurasia_Resume.pdf" : undefined}
-                target={link.download ? undefined : "_blank"}
-                rel="noreferrer"
-                className="text-[#1a0dab] dark:text-[#8ab4f8] text-[14px] hover:underline flex items-center gap-1.5 w-fit font-medium"
-              >
-                {link.label}
-                {!link.download && <ExternalLink className="w-3 h-3 opacity-50" />}
-              </a>
+          {sitelinks.map((link, idx) => (
+            <div key={link.url + idx} className="flex flex-col">
+              {link.onClick ? (
+                <button
+                  type="button"
+                  onClick={link.onClick}
+                  className="text-[#1a0dab] dark:text-[#8ab4f8] text-[14px] hover:underline flex items-center gap-1.5 w-fit font-medium text-left"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <a
+                  href={link.url}
+                  download={link.download ? "Abhinav_Chaurasia_Resume.pdf" : undefined}
+                  target={link.download ? undefined : "_blank"}
+                  rel="noreferrer"
+                  className="text-[#1a0dab] dark:text-[#8ab4f8] text-[14px] hover:underline flex items-center gap-1.5 w-fit font-medium"
+                >
+                  {link.label}
+                  {!link.download && <ExternalLink className="w-3 h-3 opacity-50" />}
+                </a>
+              )}
             </div>
           ))}
         </div>

@@ -27,12 +27,15 @@ portfolio/
 
 ## 1. Frontend (`frontend/`)
 
-- **Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide Icons.
+- **Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, React Router, Lucide & React Icons, `qrcode`, EmailJS.
 - **Features:**
-  - Google Search aesthetic with interactive search bar, search suggestions, tabs (All, Projects, Profiles, Skills, About, Contact).
-  - One-click **Resume Download (PDF)** accessible from header, footer, search results, and knowledge panel.
-  - Showcases projects including **IntervueX**, **ReviewBoxd**, and **Consoled**.
-  - **Live Coding Profile Integration:** Connects to the backend API (`/api/stats`) to display real-time contest ratings, solved problem counts, and ranks, with seamless zero-flicker offline fallback.
+  - **Google Search UI:** Interactive search bar with `/` keyboard shortcut, arrow-key navigation, recent search history (`localStorage`), voice search, `"I'm Feeling Curious"`, working pagination, and a `"do a barrel roll"` Easter egg.
+  - **Smart Results & Filtering:** Dynamic query-based ranking, Quick Overview cards, categorized **Skills & AI Engineering** stack, and interactive tech-stack tag filters on the **Projects** tab.
+  - **Apps Launcher & Account Card:** Google-style 3×3 Apps grid with quick links to projects, coding profiles, and socials, plus a Profile popover card.
+  - **Share & QR Code Modal:** Generates a scannable QR code for either the current page or `abhinavv.xyz` with PNG download, copy-link, and quick social/native share options.
+  - **Resume Preview & Download:** Inline PDF preview modal and one-click **Resume Download (PDF)** from the header, footer, search results, profile card, and knowledge panel.
+  - **Showcased Projects:** **IntervueX** (`intervuex.abhinavv.xyz`), **Reviewboxd** (`reviewboxd.abhinavv.xyz`), **VaultX**, **ThinkX**, and **Consoled**, each with direct **Live Demo** and **GitHub** links.
+  - **Live Coding Profile Integration:** Connects to the backend API (`/api/stats`) to display real-time contest ratings, solved problem counts, and ranks with manual refresh controls and zero-flicker offline fallback.
 
 ### Running Frontend Locally
 ```bash

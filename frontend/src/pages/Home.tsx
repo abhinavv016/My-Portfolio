@@ -1,17 +1,31 @@
-import { Link } from "react-router";
-import { Sun, Moon, Mail } from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { Sun, Moon, Mail, Share2, Code2 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import AbhinavLogo from "../components/AbhinavLogo";
 import SearchBar from "../components/SearchBar";
+import AppsMenu from "../components/AppsMenu";
+import ProfileMenu from "../components/ProfileMenu";
+import ResumeModal from "../components/ResumeModal";
+import ShareModal from "../components/ShareModal";
 import { useTheme } from "../context/ThemeContext";
-import { useNavigate } from "react-router";
+import { useStats } from "../context/StatsContext";
 import { motion } from "framer-motion";
 import { SOCIAL_LINKS } from "../mock";
-import MyProfileImage from "/MyProfileImage.png";
 
 const Home = () => {
   const { theme, toggleTheme } = useTheme();
+  const { profiles, isLive } = useStats();
   const navigate = useNavigate();
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  const lc = profiles.find((p) => p.id === "leetcode")?.stats as
+    | { solved?: number; contestRating?: number }
+    | undefined;
+  const cc = profiles.find((p) => p.id === "codechef")?.stats as
+    | { stars?: number; rating?: number }
+    | undefined;
 
   const feelingCurious = () => {
     const picks = [
@@ -59,23 +73,19 @@ const Home = () => {
           >
             {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
           </button>
-          <button aria-label="Apps" className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors">
-            <img
-              src="/icon.png"
-              alt="Apps"
-              className="w-6 h-6 object-contain"
-            />
+
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            aria-label="Share portfolio QR code"
+            title="Share & QR code"
+            className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors"
+          >
+            <Share2 className="w-5 h-5" />
           </button>
 
-          <div className="relative p-[2px] rounded-full bg-conic from-[#4285F4] via-[#EA4335] to-[#34A853] flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95">
-            <div className="bg-background rounded-full p-[3px]">
-              <img
-                src={MyProfileImage}
-                alt="Abhinav's Profile"
-                className="w-8 h-8 rounded-full object-cover"
-              />
-            </div>
-          </div>
+          <AppsMenu />
+          <ProfileMenu onOpenResume={() => setResumeOpen(true)} />
         </div>
       </div>
 
@@ -122,10 +132,33 @@ const Home = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="mt-8 text-[13px] text-[#4d5156] dark:text-[#9aa0a6]"
+          className="mt-8 text-[13px] text-[#4d5156] dark:text-[#9aa0a6] text-center"
         >
           A search engine that only knows one thing - Abhinav. Try searching anything.
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-4"
+        >
+          <Link
+            to="/search?tab=profiles&q=abhinav"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#dadce0] dark:border-[#3c4043] bg-[#f8f9fa] dark:bg-[#303134]/60 hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] text-[12px] text-[#3c4043] dark:text-[#bdc1c6] transition"
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isLive ? "bg-[#34A853] animate-pulse" : "bg-[#4285F4]"
+              }`}
+            />
+            <Code2 className="w-3.5 h-3.5 text-[#1a73e8] dark:text-[#8ab4f8]" />
+            <span>
+              LeetCode: {lc?.solved ?? 527} solved ({lc?.contestRating ?? 1702}) · CodeChef:{" "}
+              {cc?.stars ?? 2}★ ({cc?.rating ?? 1403})
+            </span>
+          </Link>
+        </motion.div>
       </main>
 
       {/* Footer */}
@@ -161,7 +194,7 @@ const Home = () => {
               <FaLinkedin size={18} />
             </a>
             <a
-              href={`mailto:${SOCIAL_LINKS.email}`}
+              href={SOCIAL_LINKS.email}
               aria-label="Email"
               className="hover:text-[#202124] dark:hover:text-white transition-colors"
             >
@@ -170,6 +203,9 @@ const Home = () => {
           </div>
         </div>
       </footer>
+
+      <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 };
