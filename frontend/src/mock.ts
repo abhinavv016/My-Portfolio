@@ -207,7 +207,7 @@ export const PROJECTS = [
             "Cloudflare R2",
             "S3-Compatible Architecture",
         ],
-        date: "Completed",
+        date: "Ongoing",
     },
     {
         id: "thinkx",
@@ -227,7 +227,7 @@ export const PROJECTS = [
             "FastMCP",
             "OpenAI-Compatible API",
         ],
-        date: "Completed",
+        date: "Ongoing",
     },
 ];
 
