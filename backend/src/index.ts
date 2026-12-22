@@ -3,6 +3,7 @@ import cors from "cors";
 import cron from "node-cron";
 import dotenv from "dotenv";
 import { getStats, refreshAllStats } from "./services/cache.js";
+import { fetchGitHubContributions } from "./services/github.js";
 
 dotenv.config();
 
@@ -27,6 +28,7 @@ app.get("/", (_req, res) => {
     status: "active",
     endpoints: {
       stats: "/api/stats",
+      githubContributions: "/api/github/contributions?y=last",
       health: "/api/health",
     },
   });
@@ -81,6 +83,27 @@ app.post("/api/stats/refresh", async (_req, res) => {
     res.json({ success: true, stats: updated });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Live GitHub contributions endpoint (2-minute in-memory cache; ?refresh=true bypasses)
+app.get("/api/github/contributions", async (req, res) => {
+  try {
+    const username =
+      typeof req.query.username === "string" && req.query.username.trim()
+        ? req.query.username.trim()
+        : process.env.GITHUB_USERNAME || "abhinavv016";
+    const year = typeof req.query.y === "string" ? req.query.y : "last";
+    const forceRefresh = req.query.refresh === "true";
+
+    const data = await fetchGitHubContributions(username, year, forceRefresh);
+    res.set("Cache-Control", forceRefresh ? "no-store" : "public, max-age=120");
+    res.json(data);
+  } catch (err: any) {
+    res.status(502).json({
+      error: "Failed to fetch GitHub contributions",
+      message: err.message,
+    });
   }
 });
 

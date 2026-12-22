@@ -5,6 +5,9 @@ import { FaGithub } from "react-icons/fa";
 
 const GITHUB_USERNAME = "abhinavv016";
 const CACHE_PREFIX = "abhinav_github_contribs_";
+const CLIENT_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
+const rawApiUrl = import.meta.env.VITE_API_URL || "http://localhost:5001";
+const API_BASE_URL = rawApiUrl.replace(/\/+$/, "");
 
 type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -168,8 +171,8 @@ const GitHubHeatmap = () => {
       setContributions(cached.contributions);
       setTotal(cached.total);
       setError(null);
-      // Skip network if cache is younger than 30 minutes
-      if (Date.now() - cached.fetchedAt < 30 * 60 * 1000) {
+      // Skip network if cache is younger than 2 minutes
+      if (Date.now() - cached.fetchedAt < CLIENT_CACHE_TTL_MS) {
         setLoading(false);
         return;
       }
@@ -178,14 +181,28 @@ const GitHubHeatmap = () => {
       setError(null);
     }
 
-    try {
-      const res = await fetch(
-        `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${encodeURIComponent(yearKey)}`
-      );
+    const fetchJson = async (url: string): Promise<ContributionApiResponse> => {
+      const res = await fetch(url);
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
-      const data = (await res.json()) as ContributionApiResponse;
+      return (await res.json()) as ContributionApiResponse;
+    };
+
+    try {
+      let data: ContributionApiResponse;
+      try {
+        // Primary: direct live endpoint on our backend (no hour-long third-party cache)
+        const refreshParam = force ? "&refresh=true" : "";
+        data = await fetchJson(
+          `${API_BASE_URL}/api/github/contributions?y=${encodeURIComponent(yearKey)}${refreshParam}`
+        );
+      } catch {
+        // Fallback: public proxy if backend is unreachable or not yet redeployed
+        data = await fetchJson(
+          `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${encodeURIComponent(yearKey)}`
+        );
+      }
       const totalKey = yearKey === "last" ? "lastYear" : yearKey;
       const resolvedTotal =
         typeof data.total?.[totalKey] === "number"
