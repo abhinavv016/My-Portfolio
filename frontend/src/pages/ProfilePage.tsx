@@ -6,6 +6,7 @@ import { ChevronLeft, ExternalLink, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "../components/NavBar";
 import SearchResult from "../components/SearchResult";
+import ProfileLogo from "../components/ProfileLogo";
 
 type ProfileId = "leetcode" | "codechef" | "codeforces";
 
@@ -87,12 +88,7 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                             className="max-w-163 border border-[#dadce0] dark:border-[#3c4043] rounded-xl p-5"
                         >
                             <div className="flex items-center gap-3">
-                                <div
-                                    className="w-9 h-9 rounded-full flex items-center justify-center text-white font-semibold"
-                                    style={{ backgroundColor: accent }}
-                                >
-                                    {cp.name.charAt(0)}
-                                </div>
+                                <ProfileLogo id={id} size="md" />
                                 <div>
                                     <div className="text-[12px] text-[#4d5156] dark:text-[#9aa0a6]">
                                         {cp.breadcrumb}
@@ -170,6 +166,7 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                             breadcrumb={cp.breadcrumb}
                             faviconLetter={cp.name.charAt(0)}
                             faviconColor={accent}
+                            faviconNode={<ProfileLogo id={id} size="sm" />}
                             domain={cp.url.split("/")[0]}
                             title={cp.title}
                             description={cp.description}
@@ -185,6 +182,7 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                                         breadcrumb={o.breadcrumb}
                                         faviconLetter={o.name.charAt(0)}
                                         faviconColor={PROFILE_COLORS[o.id as ProfileId]}
+                                        faviconNode={<ProfileLogo id={o.id as ProfileId} size="sm" />}
                                         domain={o.url.split("/")[0]}
                                         title={o.title}
                                         description={o.description}

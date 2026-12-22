@@ -7,6 +7,9 @@ import SearchResult from "../components/SearchResult";
 import KnowledgePanel from "../components/KnowledgePanel";
 import ResultSkeleton from "../components/ResultSkeleton";
 import ResumeModal from "../components/ResumeModal";
+import GitHubHeatmap from "../components/GitHubHeatmap";
+import SkillIcon from "../components/SkillIcon";
+import ProfileLogo, { CodingProfileId } from "../components/ProfileLogo";
 import {
   PROFILE,
   PROJECTS,
@@ -62,8 +65,15 @@ const AboutResult: React.FC<{ onPreviewResume: () => void }> = ({ onPreviewResum
   <SearchResult
     faviconLetter="A"
     faviconColor="#4285F4"
+    faviconNode={
+      <img
+        src="/logo.png"
+        alt="abhinavv.xyz logo"
+        className="w-7 h-7 rounded-lg object-cover shadow-xs"
+      />
+    }
     title="Abhinav Chaurasia – Aspiring Software Developer"
-    description="B.Tech student at PSIT specializing in full-stack development with React, Next.js, and Node.js. Strong algorithmic foundation with 1,000+ DSA problems solved in C++, combined with hands-on experience building scalable, real-time systems including Reviewboxd, IntervueX, and Consoled."
+    description="B.Tech student at PSIT specializing in full-stack development with React, Next.js, and Node.js. Strong algorithmic foundation with 1,000+ DSA problems solved in C++, combined with hands-on experience building scalable, real-time systems including Reviewboxd, IntervueX, VaultX, and ThinkX."
     breadcrumb="abhinavv.xyz › profile"
     sitelinks={[
       {
@@ -88,6 +98,13 @@ const AboutResult: React.FC<{ onPreviewResume: () => void }> = ({ onPreviewResum
   />
 );
 
+const PROJECT_LOGOS: Record<string, string> = {
+  intervuex: "/intervuex.png",
+  reviewboxd: "/reviewboxd.png",
+  vaultx: "/vaultx.png",
+  thinkx: "/thinkx.png",
+};
+
 const ProjectsList: React.FC<{
   delayBase?: number;
   tagFilter?: string;
@@ -100,68 +117,38 @@ const ProjectsList: React.FC<{
 
   return (
     <>
-      {filteredProjects.map((p, i) => (
-        <SearchResult
-          key={p.id}
-          delay={delayBase + 0.05 * (i + 1)}
-          faviconLetter={p.title.charAt(0)}
-          faviconColor={["#34A853", "#EA4335", "#FBBC04", "#4285F4", "#A142F4"][i % 5]}
-          domain={p.url.split("/")[0]}
-          breadcrumb={p.breadcrumb}
-          title={p.title}
-          description={p.description}
-          date={p.date}
-          externalUrl={p.fullUrl}
-          githubUrl={p.githubUrl}
-          tags={p.tags}
-          onTagClick={onTagClick}
-        />
-      ))}
+      {filteredProjects.map((p, i) => {
+        const logoSrc = PROJECT_LOGOS[p.id];
+        return (
+          <SearchResult
+            key={p.id}
+            delay={delayBase + 0.05 * (i + 1)}
+            faviconLetter={p.title.charAt(0)}
+            faviconColor={["#34A853", "#EA4335", "#FBBC04", "#4285F4", "#A142F4"][i % 5]}
+            faviconNode={
+              logoSrc ? (
+                <img
+                  src={logoSrc}
+                  alt={`${p.url} logo`}
+                  className="w-7 h-7 rounded-lg object-cover shadow-xs"
+                />
+              ) : undefined
+            }
+            domain={p.url.split("/")[0]}
+            breadcrumb={p.breadcrumb}
+            title={p.title}
+            description={p.description}
+            date={p.date}
+            externalUrl={p.fullUrl}
+            githubUrl={p.githubUrl}
+            tags={p.tags}
+            onTagClick={onTagClick}
+          />
+        );
+      })}
     </>
   );
 };
-
-const SkillsResult: React.FC<{ delay?: number; query?: string }> = ({ delay = 0, query = "abhinav" }) => (
-  <motion.section
-    initial={{ opacity: 0, y: 8 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay }}
-    className="max-w-[652px]"
-  >
-    <div className="flex items-center gap-3">
-      <div className="shrink-0 w-7 h-7 rounded-full bg-[#34A853] flex items-center justify-center text-white text-[12px] font-semibold">S</div>
-      <Link
-        to={`/search?tab=skills&q=${encodeURIComponent(query)}`}
-        className="min-w-0 group"
-      >
-        <div className="text-[12px] text-[#4d5156] dark:text-[#bdc1c6]">abhinavv.xyz</div>
-        <div className="text-[12px] text-[#4d5156] dark:text-[#9aa0a6] group-hover:underline">abhinavv.xyz › skills</div>
-      </Link>
-    </div>
-    <Link
-      to={`/search?tab=skills&q=${encodeURIComponent(query)}`}
-      className="block w-fit mt-1"
-    >
-      <h3 className="text-[20px] leading-[26px] text-[#1a0dab] dark:text-[#8ab4f8] hover:underline cursor-pointer">
-        Abhinav – Skills & Tooling
-      </h3>
-    </Link>
-    <p className="mt-1 text-[14px] text-[#4d5156] dark:text-[#bdc1c6]">
-      Languages, frameworks and tooling Abhinav uses day-to-day. Click any tag to refine your search.
-    </p>
-    <div className="mt-3 flex flex-wrap gap-2">
-      {SKILLS.map((s) => (
-        <Link
-          key={s}
-          to={`/search?q=abhinav+${encodeURIComponent(s)}`}
-          className="text-[13px] px-3 py-1.5 rounded-full border border-[#dadce0] dark:border-[#5f6368] text-[#3c4043] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition"
-        >
-          {s}
-        </Link>
-      ))}
-    </div>
-  </motion.section>
-);
 
 const ProfilesList: React.FC<{ navigate: NavigateFunction; delayBase?: number }> = ({ navigate, delayBase = 0 }) => {
   const { profiles } = useStats();
@@ -173,6 +160,7 @@ const ProfilesList: React.FC<{ navigate: NavigateFunction; delayBase?: number }>
           delay={delayBase + i * 0.05}
           faviconLetter={cp.name.charAt(0)}
           faviconColor={PROFILE_COLORS[cp.id]}
+          faviconNode={<ProfileLogo id={cp.id as CodingProfileId} size="sm" />}
           domain={cp.url.split("/")[0]}
           breadcrumb={cp.breadcrumb}
           title={cp.title}
@@ -447,9 +435,10 @@ const SkillsPanel: React.FC = () => (
             <Link
               key={s}
               to={`/search?q=abhinav+${encodeURIComponent(s)}`}
-              className="text-[13px] px-3 py-1.5 rounded-full border border-[#dadce0] dark:border-[#5f6368] text-[#3c4043] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition"
+              className="inline-flex items-center gap-2 text-[13px] px-3 py-1.5 rounded-full border border-[#dadce0] dark:border-[#5f6368] text-[#3c4043] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition"
             >
-              {s}
+              <SkillIcon skill={s} className="w-4 h-4 shrink-0" />
+              <span>{s}</span>
             </Link>
           ))}
         </div>
@@ -636,12 +625,6 @@ const SearchResults: React.FC = () => {
   const { isLive, loading: statsLoading, lastUpdated, refresh } = useStats();
   const [loading, setLoading] = useState<boolean>(true);
   const [resumeOpen, setResumeOpen] = useState<boolean>(false);
-  const [projectTag, setProjectTag] = useState<string>("All");
-
-  const projectTags = useMemo(
-    () => ["All", ...Array.from(new Set(PROJECTS.flatMap((p) => p.tags)))],
-    []
-  );
 
   const resultStats = useMemo(() => {
     const hash = Array.from(q + tab).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
@@ -674,31 +657,29 @@ const SearchResults: React.FC = () => {
       navigate(`/search?q=abhinav+${encodeURIComponent(tag)}`);
     };
 
-    const sections: Record<"about" | "projects" | "skills" | "profiles", React.ReactNode> = {
+    const sections: Record<"about" | "projects" | "profiles", React.ReactNode> = {
       about: <AboutResult key="about" onPreviewResume={() => setResumeOpen(true)} />,
       projects: <ProjectsList key="projects" onTagClick={handleTagJump} />,
-      skills: <SkillsResult key="skills" delay={0.15} query={q} />,
       profiles: <ProfilesList key="profiles" navigate={navigate} delayBase={0.2} />,
     };
 
     if (qLower.includes("leetcode") || qLower.includes("codechef") || qLower.includes("codeforces") || qLower.includes("profile")) {
-      return [sections.profiles, sections.about, sections.projects, sections.skills];
+      return [sections.profiles, sections.about, sections.projects];
     }
     if (
       qLower.includes("project") ||
       qLower.includes("intervue") ||
       qLower.includes("reviewboxd") ||
       qLower.includes("vaultx") ||
-      qLower.includes("thinkx") ||
-      qLower.includes("consoled")
+      qLower.includes("thinkx")
     ) {
-      return [sections.projects, sections.skills, sections.about, sections.profiles];
+      return [sections.projects, sections.about, sections.profiles];
     }
     if (qLower.includes("skill") || qLower.includes("stack") || SKILLS.some((s) => qLower.includes(s.toLowerCase()))) {
-      return [sections.skills, sections.projects, sections.about, sections.profiles];
+      return [sections.projects, sections.about, sections.profiles];
     }
-    return [sections.about, sections.projects, sections.skills, sections.profiles];
-  }, [q, qLower, navigate]);
+    return [sections.about, sections.projects, sections.profiles];
+  }, [qLower, navigate]);
 
   return (
     <motion.div
@@ -851,31 +832,10 @@ const SearchResults: React.FC = () => {
 
                 {tab === "projects" && (
                   <div className="space-y-7">
-                    <div>
-                      <h1 className="text-[22px] font-medium">Projects by Abhinav</h1>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {projectTags.map((tag) => {
-                          const active = tag === projectTag;
-                          return (
-                            <button
-                              key={tag}
-                              type="button"
-                              onClick={() => setProjectTag(tag)}
-                              className={`text-[13px] px-3 py-1 rounded-full border transition ${
-                                active
-                                  ? "bg-[#1a73e8] text-white border-[#1a73e8]"
-                                  : "border-[#dadce0] dark:border-[#5f6368] text-[#3c4043] dark:text-[#e8eaed] hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043]"
-                              }`}
-                            >
-                              {tag}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
+                    <GitHubHeatmap />
+                    <h1 className="text-[22px] font-medium">Projects by Abhinav</h1>
                     <ProjectsList
-                      tagFilter={projectTag}
-                      onTagClick={(tag) => setProjectTag((prev) => (prev === tag ? "All" : tag))}
+                      onTagClick={(tag) => navigate(`/search?q=abhinav+${encodeURIComponent(tag)}`)}
                     />
                   </div>
                 )}
@@ -929,6 +889,8 @@ const SearchResults: React.FC = () => {
                 description={PROFILE.shortBio}
                 accent="#4285F4"
                 initials="AC"
+                avatarImage="/MyProfileImage.png"
+                statusText="Open to roles"
                 facts={[
                   { label: "Role", value: PROFILE.role },
                   { label: "Based in", value: PROFILE.location },

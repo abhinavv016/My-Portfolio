@@ -21,6 +21,7 @@ interface SearchResultProps {
   date?: string;
   faviconLetter?: string;
   faviconColor?: string;
+  faviconNode?: React.ReactNode;
   delay?: number;
   sitelinks?: Sitelink[];
   tags?: string[];
@@ -38,6 +39,7 @@ const SearchResult: React.FC<SearchResultProps> = ({
   date,
   faviconLetter,
   faviconColor = "#4285F4",
+  faviconNode,
   delay = 0,
   sitelinks = [],
   tags = [],
@@ -60,13 +62,17 @@ const SearchResult: React.FC<SearchResultProps> = ({
     >
       {/* Top Section: Favicon and Domain Info */}
       <div className="flex items-start gap-3 mb-1">
-        <div
-          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-white text-[12px] font-semibold mt-1"
-          style={{ backgroundColor: faviconColor }}
-          aria-hidden="true"
-        >
-          {(faviconLetter || domain.charAt(0)).toUpperCase()}
-        </div>
+        {faviconNode ? (
+          <div className="shrink-0 mt-1">{faviconNode}</div>
+        ) : (
+          <div
+            className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-white text-[12px] font-semibold mt-1"
+            style={{ backgroundColor: faviconColor }}
+            aria-hidden="true"
+          >
+            {(faviconLetter || domain.charAt(0)).toUpperCase()}
+          </div>
+        )}
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-[12px] text-[#4d5156] dark:text-[#bdc1c6] leading-tight">

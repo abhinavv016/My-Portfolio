@@ -7,7 +7,7 @@ export const PROFILE = {
     about:
         "Full-stack developer building scalable, real-time applications with React, Next.js, Node.js, and PostgreSQL. I solve problems with strong algorithmic thinking-600+ LeetCode problems-and ship products that perform at scale across web and browser extensions (Reviewboxd, IntervueX). I obsess over clean architectures, type-safe APIs, and UI that feels effortless.",
     shortBio:
-        "Full Stack Developer · AI Engineering · React · Next.js · Node.js · TypeScript · PostgreSQL · Go · Building impactful products since 2024.",
+        "Full Stack Developer · AI Engineering · React · Next.js · Node.js · TypeScript · PostgreSQL · Building impactful products since 2024.",
     Id: "@abhinavv016"
 };
 
@@ -21,7 +21,6 @@ export const SOCIAL_LINKS = {
 export const SKILLS = [
     "C",
     "C++",
-    "Go",
     "JavaScript",
     "TypeScript",
     "React",
@@ -52,10 +51,6 @@ export const SKILLS = [
     "FastMCP",
     "OpenAI-Compatible API",
     "Gemini API",
-    "ANSI Escape Codes",
-    "Goroutines & Channels",
-    "Layout Engine",
-    "Event-Driven Rendering",
     "Cloudflare R2",
     "S3-Compatible Architecture",
     "Docker",
@@ -71,7 +66,7 @@ export const SKILL_CATEGORIES = [
     {
         name: "Programming Language",
         color: "#4285F4",
-        skills: ["C", "C++", "Go", "JavaScript", "TypeScript"],
+        skills: ["C", "C++", "JavaScript", "TypeScript"],
     },
     {
         name: "Frontend",
@@ -97,11 +92,6 @@ export const SKILL_CATEGORIES = [
         name: "Authentication & Realtime",
         color: "#A142F4",
         skills: ["Clerk", "NextAuth", "OAuth", "JWT", "GetStream", "Inngest"],
-    },
-    {
-        name: "Systems & Terminal UI",
-        color: "#E37400",
-        skills: ["Go", "ANSI Escape Codes", "Goroutines & Channels", "Layout Engine", "Event-Driven Rendering"],
     },
     {
         name: "DevOps & Cloud",
@@ -239,24 +229,6 @@ export const PROJECTS = [
         ],
         date: "Completed",
     },
-    {
-        id: "consoled",
-        title: "Consoled – Terminal UI Component Library",
-        url: "Consoled",
-        fullUrl: "https://github.com/drrakonov/consoled",
-        githubUrl: "https://github.com/drrakonov/consoled",
-        breadcrumb: "github.com › drrakonov › consoled",
-        description:
-            "Engineered a custom component-based terminal UI framework in Go, implementing React-style declarative composition and a hooks-like state management API for CLI applications. Built a concurrent event loop using goroutines and channels to handle async input and screen re-renders without UI blocking.",
-        tags: [
-            "Go",
-            "ANSI Escape Codes",
-            "Goroutines & Channels",
-            "Layout Engine",
-            "Event-Driven Rendering",
-        ],
-        date: "Ongoing",
-    },
 ];
 
 export const CODING_PROFILES = [
@@ -336,7 +308,6 @@ export const SEARCH_SUGGESTIONS = [
     "abhinav reviewboxd project",
     "abhinav vaultx project",
     "abhinav thinkx project",
-    "abhinav consoled project",
 ];
 
 export const RELATED_SEARCHES = [

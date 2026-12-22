@@ -34,7 +34,7 @@ portfolio/
   - **Apps Launcher & Account Card:** Google-style 3×3 Apps grid with quick links to projects, coding profiles, and socials, plus a Profile popover card.
   - **Share & QR Code Modal:** Generates a scannable QR code for either the current page or `abhinavv.xyz` with PNG download, copy-link, and quick social/native share options.
   - **Resume Preview & Download:** Inline PDF preview modal and one-click **Resume Download (PDF)** from the header, footer, search results, profile card, and knowledge panel.
-  - **Showcased Projects:** **IntervueX** (`intervuex.abhinavv.xyz`), **Reviewboxd** (`reviewboxd.abhinavv.xyz`), **VaultX**, **ThinkX**, and **Consoled**, each with direct **Live Demo** and **GitHub** links.
+  - **Showcased Projects:** **IntervueX** (`intervuex.abhinavv.xyz`), **Reviewboxd** (`reviewboxd.abhinavv.xyz`), **VaultX**, and **ThinkX**, each with direct **Live Demo** and **GitHub** links.
   - **Live Coding Profile Integration:** Connects to the backend API (`/api/stats`) to display real-time contest ratings, solved problem counts, and ranks with manual refresh controls and zero-flicker offline fallback.
 
 ### Running Frontend Locally

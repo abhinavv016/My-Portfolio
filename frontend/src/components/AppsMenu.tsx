@@ -2,20 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Bot,
-  Code2,
   ExternalLink,
   FileText,
-  Film,
   FolderGit2,
-  HardDrive,
   Mail,
-  Terminal,
-  Trophy,
-  Video,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SOCIAL_LINKS } from "../mock";
+import ProfileLogo from "./ProfileLogo";
 
 interface AppItem {
   label: string;
@@ -24,7 +18,8 @@ interface AppItem {
   external?: boolean;
   download?: boolean;
   color: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
+  customNode?: React.ReactNode;
 }
 
 const APP_ITEMS: AppItem[] = [
@@ -32,54 +27,55 @@ const APP_ITEMS: AppItem[] = [
     label: "IntervueX",
     href: "https://intervuex.abhinavv.xyz",
     external: true,
-    color: "#34A853",
-    icon: <Video className="w-5 h-5" />,
+    color: "#00C8F8",
+    customNode: (
+      <img src="/intervuex.png" alt="IntervueX" className="w-10 h-10 rounded-xl object-cover shadow-xs" />
+    ),
   },
   {
     label: "Reviewboxd",
     href: "https://reviewboxd.abhinavv.xyz",
     external: true,
-    color: "#EA4335",
-    icon: <Film className="w-5 h-5" />,
-  },
-  {
-    label: "Consoled",
-    href: "https://github.com/drrakonov/consoled",
-    external: true,
-    color: "#FBBC04",
-    icon: <Terminal className="w-5 h-5" />,
+    color: "#111",
+    customNode: (
+      <img src="/reviewboxd.png" alt="Reviewboxd" className="w-10 h-10 rounded-xl object-cover shadow-xs" />
+    ),
   },
   {
     label: "VaultX",
     href: "https://github.com/abhinavv016/VaultX",
     external: true,
-    color: "#F38020",
-    icon: <HardDrive className="w-5 h-5" />,
+    color: "#14191e",
+    customNode: (
+      <img src="/vaultx.png" alt="VaultX" className="w-10 h-10 rounded-xl object-cover shadow-xs" />
+    ),
   },
   {
     label: "ThinkX",
     href: "https://github.com/abhinavv016/ThinkX",
     external: true,
-    color: "#0F9D58",
-    icon: <Bot className="w-5 h-5" />,
+    color: "#0f1419",
+    customNode: (
+      <img src="/thinkx.png" alt="ThinkX" className="w-10 h-10 rounded-xl object-cover shadow-xs" />
+    ),
   },
   {
     label: "LeetCode",
     href: "/profiles/leetcode",
-    color: "#FFA116",
-    icon: <Code2 className="w-5 h-5" />,
+    color: "#262626",
+    customNode: <ProfileLogo id="leetcode" size="lg" />,
   },
   {
     label: "CodeChef",
     href: "/profiles/codechef",
     color: "#5B4638",
-    icon: <Trophy className="w-5 h-5" />,
+    customNode: <ProfileLogo id="codechef" size="lg" />,
   },
   {
     label: "Codeforces",
     href: "/profiles/codeforces",
     color: "#1F8ACB",
-    icon: <Trophy className="w-5 h-5" />,
+    customNode: <ProfileLogo id="codeforces" size="lg" />,
   },
   {
     label: "GitHub",
@@ -154,12 +150,14 @@ const AppsMenu = () => {
               {APP_ITEMS.map((item) => {
                 const tile = (
                   <div className="flex flex-col items-center gap-1.5 p-2.5 rounded-xl hover:bg-[#e8f0fe] dark:hover:bg-[#303134] transition-colors text-center">
-                    <span
-                      className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-xs"
-                      style={{ backgroundColor: item.color }}
-                    >
-                      {item.icon}
-                    </span>
+                    {item.customNode ?? (
+                      <span
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-xs"
+                        style={{ backgroundColor: item.color }}
+                      >
+                        {item.icon}
+                      </span>
+                    )}
                     <span className="text-[12px] font-medium text-[#202124] dark:text-[#e8eaed] leading-tight flex items-center gap-0.5">
                       {item.label}
                       {item.external && (
