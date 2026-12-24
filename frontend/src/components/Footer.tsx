@@ -4,11 +4,11 @@ import { SOCIAL_LINKS } from "../mock";
 const Footer = ({ minimal = false }) => {
   if (minimal) {
     return (
-      <footer className="bg-[#f2f2f2] dark:bg-[#171717] text-[#70757a] dark:text-[#9aa0a6] text-[14px]">
-        <div className="px-6 py-3 border-b border-[#dadce0] dark:border-[#3c4043]">
+      <footer className="bg-[#f2f2f2] dark:bg-[#171717] text-[#70757a] dark:text-[#9aa0a6] text-[13px] sm:text-[14px]">
+        <div className="px-4 sm:px-6 py-3 border-b border-[#dadce0] dark:border-[#3c4043]">
           Uttar Pradesh, India
         </div>
-        <div className="px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div className="px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/search?tab=about&q=abhinav" className="hover:underline">About</Link>
             <Link to="/search?tab=projects&q=abhinav" className="hover:underline">Projects</Link>

@@ -685,11 +685,11 @@ const SearchResults: React.FC = () => {
     <motion.div
       animate={{ rotate: isBarrelRoll ? 360 : 0 }}
       transition={{ duration: 1, ease: "easeInOut" }}
-      className="min-h-screen flex flex-col bg-white dark:bg-[#202124] text-[#202124] dark:text-[#e8eaed]"
+      className="min-h-dvh flex flex-col bg-white dark:bg-[#202124] text-[#202124] dark:text-[#e8eaed] overflow-x-clip"
     >
       <Navbar query={q} activeTab={tab} />
 
-      <main className="flex-1 px-4 md:px-[88px] py-6">
+      <main className="flex-1 px-4 md:px-[88px] py-4 sm:py-6">
         <div className="text-[12px] text-[#70757a] dark:text-[#9aa0a6] mb-3">
           About {resultStats.count} results ({resultStats.time} seconds) - {tabLabelMap[tab]} tab
         </div>
@@ -722,7 +722,7 @@ const SearchResults: React.FC = () => {
           </motion.div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,652px)_minmax(0,372px)] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,652px)_minmax(0,372px)] gap-8 lg:gap-12">
           {/* Left column - content */}
           <div className="min-w-0">
             {loading ? (
@@ -880,9 +880,9 @@ const SearchResults: React.FC = () => {
             )}
           </div>
 
-          {/* Right column - Knowledge Panel */}
+          {/* Right column - Knowledge Panel (visible on mobile on All/About tabs) */}
           {!loading && (
-            <div className="hidden lg:block">
+            <div className={tab === "all" || tab === "about" ? "block" : "hidden lg:block"}>
               <KnowledgePanel
                 title={PROFILE.name}
                 subtitle={`${PROFILE.role} · ${PROFILE.location}`}

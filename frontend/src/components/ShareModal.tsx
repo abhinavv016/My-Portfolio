@@ -93,7 +93,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white dark:bg-[#202124] border border-[#dadce0] dark:border-[#3c4043] rounded-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#202124] border border-[#dadce0] dark:border-[#3c4043] rounded-2xl shadow-2xl"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#dadce0] dark:border-[#3c4043]">
               <div className="flex items-center gap-2 text-[16px] font-medium text-[#202124] dark:text-white">
@@ -138,17 +138,17 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
               </div>
 
               {/* QR Code card */}
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#dadce0] dark:border-[#3c4043] bg-[#f8f9fa] dark:bg-[#28292c] p-5">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#dadce0] dark:border-[#3c4043] bg-[#f8f9fa] dark:bg-[#28292c] p-4 sm:p-5">
                 {qrDataUrl ? (
-                  <div className="p-3 bg-white rounded-xl shadow-xs">
+                  <div className="p-2.5 sm:p-3 bg-white rounded-xl shadow-xs">
                     <img
                       src={qrDataUrl}
                       alt={`QR code for ${targetUrl}`}
-                      className="w-48 h-48 block"
+                      className="w-40 h-40 sm:w-48 sm:h-48 block"
                     />
                   </div>
                 ) : (
-                  <div className="w-48 h-48 rounded-xl bg-white/60 dark:bg-[#303134] animate-pulse" />
+                  <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-xl bg-white/60 dark:bg-[#303134] animate-pulse" />
                 )}
                 <p className="mt-3 text-[12px] text-[#5f6368] dark:text-[#9aa0a6] text-center">
                   Scan with any camera to open on mobile

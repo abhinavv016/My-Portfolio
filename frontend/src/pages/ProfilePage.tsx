@@ -64,10 +64,10 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
     const others = profiles.filter((p) => p.id !== id);
 
     return (
-        <div className="min-h-screen flex flex-col bg-white dark:bg-[#202124] text-[#202124] dark:text-[#e8eaed]">
+        <div className="min-h-dvh flex flex-col bg-white dark:bg-[#202124] text-[#202124] dark:text-[#e8eaed] overflow-x-clip">
             <Navbar query={`abhinav ${cp.name.toLowerCase()}`} activeTab="profiles" />
 
-            <main className="flex-1 px-4 md:px-22 py-6">
+            <main className="flex-1 px-4 md:px-22 py-4 sm:py-6">
                 <button
                     onClick={() => navigate(-1)}
                     className="mb-4 inline-flex items-center gap-1 text-[13px] text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#202124] dark:hover:text-white"
@@ -79,13 +79,13 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                     About 12,400 results (0.27 seconds)
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,652px)_minmax(0,372px)] gap-12">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,652px)_minmax(0,372px)] gap-8 lg:gap-12">
                     <div className="min-w-0 space-y-7">
                         <motion.section
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4 }}
-                            className="max-w-163 border border-[#dadce0] dark:border-[#3c4043] rounded-xl p-5"
+                            className="max-w-163 border border-[#dadce0] dark:border-[#3c4043] rounded-xl p-4 sm:p-5"
                         >
                             <div className="flex items-center gap-3">
                                 <ProfileLogo id={id} size="md" />
@@ -129,16 +129,16 @@ const ProfilePage = ({ id }: ProfilePageProps) => {
                                 </button>
                             </div>
 
-                            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                                 {facts.slice(0, 6).map((f) => (
                                     <div
                                         key={f.label}
-                                        className="rounded-lg border border-[#ecedef] dark:border-[#3c4043] p-3"
+                                        className="rounded-lg border border-[#ecedef] dark:border-[#3c4043] p-2.5 sm:p-3 min-w-0"
                                     >
-                                        <div className="text-[11px] uppercase tracking-wide text-[#5f6368] dark:text-[#9aa0a6]">
+                                        <div className="text-[10px] sm:text-[11px] uppercase tracking-wide text-[#5f6368] dark:text-[#9aa0a6] truncate">
                                             {f.label}
                                         </div>
-                                        <div className="text-[18px] font-medium text-[#202124] dark:text-white mt-1">
+                                        <div className="text-[16px] sm:text-[18px] font-medium text-[#202124] dark:text-white mt-1 break-words">
                                             {f.value}
                                         </div>
                                     </div>

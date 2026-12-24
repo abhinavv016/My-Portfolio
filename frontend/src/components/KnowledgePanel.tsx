@@ -34,7 +34,7 @@ const KnowledgePanel = ({
       initial={{ opacity: 0, x: 12 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, delay: 0.15 }}
-      className="w-full max-w-sm bg-white dark:bg-[#1f1f20] border border-[#dadce0] dark:border-[#3c4043] rounded-xl overflow-hidden"
+      className="w-full lg:max-w-sm bg-white dark:bg-[#1f1f20] border border-[#dadce0] dark:border-[#3c4043] rounded-xl overflow-hidden"
     >
       {avatarImage ? (
         <div className="relative">

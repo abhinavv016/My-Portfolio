@@ -41,27 +41,34 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
-      {/* Top right links */}
-      <div className="relative z-10 flex items-center justify-between px-6 py-4 text-[15px] font-medium">
-        <div>
+    <div className="min-h-dvh flex flex-col bg-background text-foreground transition-colors duration-300 overflow-x-clip">
+      {/* Top bar */}
+      <header className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-3 sm:py-4 text-[14px] sm:text-[15px] font-medium">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <Link to="/search?tab=about&q=abhinav" className="hover:underline opacity-90">
             About
           </Link>
-        </div>
-
-        <div className="flex items-center gap-4">
           <a
             href="/Resume.pdf"
             download="Abhinav_Chaurasia_Resume.pdf"
-            className="hover:underline opacity-90"
+            className="sm:hidden hover:underline opacity-90"
           >
             Resume
           </a>
-          <a href={SOCIAL_LINKS.email} target="_blank" rel="noreferrer" className="hover:underline opacity-90">
+        </div>
+
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <a
+            href="/Resume.pdf"
+            download="Abhinav_Chaurasia_Resume.pdf"
+            className="hidden sm:inline hover:underline opacity-90 mr-1"
+          >
+            Resume
+          </a>
+          <a href={SOCIAL_LINKS.email} target="_blank" rel="noreferrer" className="hidden sm:inline hover:underline opacity-90 mr-1">
             Gmail
           </a>
-          <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="hover:underline opacity-90">
+          <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="hidden sm:inline hover:underline opacity-90 mr-1">
             GitHub
           </a>
 
@@ -87,10 +94,10 @@ const Home = () => {
           <AppsMenu />
           <ProfileMenu onOpenResume={() => setResumeOpen(true)} />
         </div>
-      </div>
+      </header>
 
       {/* Center hero */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 -mt-10">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 -mt-4 sm:-mt-10 py-6">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,18 +148,18 @@ const Home = () => {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-4"
+          className="mt-4 max-w-full"
         >
           <Link
             to="/search?tab=profiles&q=abhinav"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#dadce0] dark:border-[#3c4043] bg-[#f8f9fa] dark:bg-[#303134]/60 hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] text-[12px] text-[#3c4043] dark:text-[#bdc1c6] transition"
+            className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-2xl sm:rounded-full border border-[#dadce0] dark:border-[#3c4043] bg-[#f8f9fa] dark:bg-[#303134]/60 hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] text-[11px] sm:text-[12px] text-[#3c4043] dark:text-[#bdc1c6] text-center transition"
           >
             <span
-              className={`w-2 h-2 rounded-full ${
+              className={`w-2 h-2 rounded-full shrink-0 ${
                 isLive ? "bg-[#34A853] animate-pulse" : "bg-[#4285F4]"
               }`}
             />
-            <Code2 className="w-3.5 h-3.5 text-[#1a73e8] dark:text-[#8ab4f8]" />
+            <Code2 className="w-3.5 h-3.5 text-[#1a73e8] dark:text-[#8ab4f8] shrink-0" />
             <span>
               LeetCode: {lc?.solved ?? 527} solved ({lc?.contestRating ?? 1702}) · CodeChef:{" "}
               {cc?.stars ?? 2}★ ({cc?.rating ?? 1403})
@@ -162,11 +169,11 @@ const Home = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#f2f2f2] dark:bg-[#171717] text-[#70757a] dark:text-[#9aa0a6] text-[14px]">
-        <div className="px-6 py-3 border-b border-[#dadce0] dark:border-[#3c4043]">
+      <footer className="bg-[#f2f2f2] dark:bg-[#171717] text-[#70757a] dark:text-[#9aa0a6] text-[13px] sm:text-[14px]">
+        <div className="px-4 sm:px-6 py-3 border-b border-[#dadce0] dark:border-[#3c4043]">
           Uttar Pradesh, India
         </div>
-        <div className="px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div className="px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/search?tab=about&q=abhinav" className="hover:underline">About</Link>
             <Link to="/search?tab=projects&q=projects" className="hover:underline">Projects</Link>

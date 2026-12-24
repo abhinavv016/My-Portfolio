@@ -55,9 +55,9 @@ const ProfileMenu = ({ onOpenResume }: ProfileMenuProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-2 w-[310px] rounded-2xl bg-[#e9eef6] dark:bg-[#28292c] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-[#dadce0] dark:border-[#3c4043] z-50 text-center"
+            className="absolute right-0 mt-2 w-[310px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#e9eef6] dark:bg-[#28292c] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-[#dadce0] dark:border-[#3c4043] z-50 text-center"
           >
-            <div className="text-[13px] font-medium text-[#444746] dark:text-[#c4c7c5]">
+            <div className="text-[13px] font-medium text-[#444746] dark:text-[#c4c7c5] truncate">
               {PROFILE.email}
             </div>
 

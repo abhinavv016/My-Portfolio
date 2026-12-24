@@ -220,7 +220,7 @@ const SearchBar = ({
           e.preventDefault();
           submit();
         }}
-        className={`flex items-center w-full ${heightCls} px-4 gap-3 border bg-white dark:bg-[#303134] border-[#dfe1e5] dark:border-transparent rounded-full transition-shadow ${
+        className={`flex items-center w-full ${heightCls} px-3 sm:px-4 gap-2 sm:gap-3 border bg-white dark:bg-[#303134] border-[#dfe1e5] dark:border-transparent rounded-full transition-shadow ${
           focused
             ? "shadow-[0_1px_6px_rgba(32,33,36,0.28)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.6)] border-transparent"
             : "hover:shadow-[0_1px_6px_rgba(32,33,36,0.18)] dark:hover:bg-[#3a3b3d]"

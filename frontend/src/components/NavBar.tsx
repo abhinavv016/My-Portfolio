@@ -58,9 +58,10 @@ const Navbar = ({ query = "", activeTab = "all" }: NavbarProps) => {
 
   return (
     <header className="sticky top-0 z-20 bg-white dark:bg-[#202124] border-b border-[#ebebeb] dark:border-[#3c4043]">
-      <div className="mx-auto w-fit mt-2">
-        <Link to="/" aria-label="Abhinav Home">
-          <div className="flex md:hidden items-center text-2xl font-bold tracking-tighter select-none">
+      {/* Mobile top bar: logo + actions */}
+      <div className="flex md:hidden items-center justify-between px-4 pt-3 pb-1 text-[#5f6368] dark:text-[#e8eaed]">
+        <Link to="/" aria-label="Abhinav Home" className="shrink-0">
+          <div className="flex items-center text-2xl font-bold tracking-tighter select-none font-logo">
             <span className="text-[#4285F4]">A</span>
             <span className="text-[#EA4335]">b</span>
             <span className="text-[#FBBC05]">h</span>
@@ -69,16 +70,39 @@ const Navbar = ({ query = "", activeTab = "all" }: NavbarProps) => {
             <span className="text-[#EA4335]">a</span>
             <span className="text-[#4285F4]">v</span>
           </div>
-
         </Link>
+
+        <div className="flex items-center gap-0.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors"
+          >
+            {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            aria-label="Share portfolio QR code"
+            title="Share & QR code"
+            className="p-2 rounded-full hover:bg-[#f1f3f4] dark:hover:bg-[#3c4043] transition-colors"
+          >
+            <Share2 className="w-5 h-5" />
+          </button>
+
+          <AppsMenu />
+          <ProfileMenu onOpenResume={() => setResumeOpen(true)} />
+        </div>
       </div>
-      <div className="flex items-center gap-4 md:gap-8 px-4 md:px-6 pt-4 pb-2">
+
+      <div className="flex items-center gap-4 md:gap-8 px-4 md:px-6 pt-2 md:pt-4 pb-2">
         <Link to="/" className="shrink-0 hidden md:block">
           <AbhinavLogo size="md" />
         </Link>
 
-
-        <div className="flex-1 max-w-[692px] mr-4 md:mx-0">
+        <div className="flex-1 min-w-0 max-w-[692px]">
           <SearchBar initialValue={query} size="md" />
         </div>
 
@@ -110,7 +134,7 @@ const Navbar = ({ query = "", activeTab = "all" }: NavbarProps) => {
       <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
-      <nav className="flex items-center gap-1 px-4 md:px-[88px] overflow-x-auto no-scrollbar text-[14px] text-[#5f6368] dark:text-[#bdc1c6]">
+      <nav className="flex items-center gap-1 px-2 sm:px-4 md:px-[88px] overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#5f6368] dark:text-[#bdc1c6]">
         {TABS.map((t) => {
           const Icon = t.icon;
           const isActive = t.id === activeTab;

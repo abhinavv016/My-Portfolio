@@ -254,7 +254,7 @@ const GitHubHeatmap = () => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="max-w-[652px] border border-[#dadce0] dark:border-[#3c4043] rounded-xl p-4 bg-white dark:bg-[#202124]"
+      className="max-w-[652px] border border-[#dadce0] dark:border-[#3c4043] rounded-xl p-3 sm:p-4 bg-white dark:bg-[#202124]"
     >
       {/* Header */}
       <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap mb-3">

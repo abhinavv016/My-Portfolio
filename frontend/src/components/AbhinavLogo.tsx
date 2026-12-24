@@ -12,8 +12,8 @@ const PALETTE = [
 const LETTERS = ["A", "b", "h", "i", "n", "a", "v"];
 
 const sizeMap = {
-  xl: "text-7xl sm:text-8xl md:text-9xl",
-  lg: "text-6xl",
+  xl: "text-[3.5rem] sm:text-8xl md:text-9xl",
+  lg: "text-5xl sm:text-6xl",
   md: "text-2xl",
   sm: "text-xl",
 };

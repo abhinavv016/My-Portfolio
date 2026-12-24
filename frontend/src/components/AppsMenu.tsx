@@ -144,9 +144,9 @@ const AppsMenu = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-2 w-[300px] rounded-2xl bg-[#e9eef6] dark:bg-[#28292c] p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-[#dadce0] dark:border-[#3c4043] z-50"
+            className="absolute right-0 mt-2 w-[300px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#e9eef6] dark:bg-[#28292c] p-2 sm:p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-[#dadce0] dark:border-[#3c4043] z-50"
           >
-            <div className="bg-white dark:bg-[#1f1f21] rounded-xl p-3 grid grid-cols-3 gap-1.5">
+            <div className="bg-white dark:bg-[#1f1f21] rounded-xl p-2 sm:p-3 grid grid-cols-3 gap-1 sm:gap-1.5">
               {APP_ITEMS.map((item) => {
                 const tile = (
                   <div className="flex flex-col items-center gap-1.5 p-2.5 rounded-xl hover:bg-[#e8f0fe] dark:hover:bg-[#303134] transition-colors text-center">
