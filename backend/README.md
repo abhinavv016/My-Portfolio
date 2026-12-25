@@ -18,6 +18,7 @@ A Node.js & Express service in TypeScript that automatically fetches, aggregates
 | **LeetCode** | `Drreader` | Official GraphQL API with mirror fallback (Solved count, Difficulty breakdown, Contest rating, Global rank, Badges) |
 | **Codeforces** | `Drreader` | Official Codeforces REST API (Rating, Max rating, Rank, Contests count, Problems solved) |
 | **CodeChef** | `Drreader` | Public API mirror with profile fallback (Current rating, Stars, Division, Global & Country rank) |
+| **GitHub** | `abhinavv016` | Direct GitHub contributions HTML parser (or official GraphQL API if `GITHUB_TOKEN` is set) with 2-minute in-memory cache |
 
 ---
 
@@ -77,6 +78,16 @@ Optional query param: `?refresh=true` to force an immediate re-fetch.
 
 ### 4. Trigger Manual Refresh
 `POST /api/stats/refresh`
+
+### 5. GitHub Contributions Heatmap
+`GET /api/github/contributions?y=last&refresh=true`
+- Query params:
+  - `y`: `last` (default) or a 4-digit year (e.g., `2026`, `2025`).
+  - `username`: Optional override (defaults to `GITHUB_USERNAME` / `abhinavv016`).
+  - `refresh=true`: Bypasses the 2-minute in-memory cache.
+- Environment variables (optional):
+  - `GITHUB_USERNAME`: GitHub username to fetch.
+  - `GITHUB_TOKEN`: Enables GitHub's GraphQL API (also supports private contributions if scoped).
 
 ---
 

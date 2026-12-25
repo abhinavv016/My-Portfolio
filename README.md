@@ -30,11 +30,14 @@ portfolio/
 - **Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, React Router, Lucide & React Icons, `qrcode`, EmailJS.
 - **Features:**
   - **Google Search UI:** Interactive search bar with `/` keyboard shortcut, arrow-key navigation, recent search history (`localStorage`), voice search, `"I'm Feeling Curious"`, working pagination, and a `"do a barrel roll"` Easter egg.
-  - **Smart Results & Filtering:** Dynamic query-based ranking, Quick Overview cards, categorized **Skills & AI Engineering** stack, and interactive tech-stack tag filters on the **Projects** tab.
-  - **Apps Launcher & Account Card:** Google-style 3×3 Apps grid with quick links to projects, coding profiles, and socials, plus a Profile popover card.
+  - **Smart Results & Filtering:** Dynamic query-based ranking, Quick Overview cards, categorized **Skills & AI Engineering** stack with brand icons, and clean skill-focused navigation.
+  - **GitHub Contribution Heatmap:** Google-themed circular heatmap at the top of the **Projects** tab showing per-day commit counts, year switcher (`Last year`, current/previous year), active days & streak stats, live backend fetching with 2-minute caching, and manual refresh.
+  - **Brand Logos & Knowledge Panel:** Custom Google-palette **`A`** site logo/favicon (`/logo.png`), original logos for **IntervueX**, **Reviewboxd**, **VaultX**, **ThinkX**, and coding platforms (**LeetCode**, **CodeChef**, **Codeforces**), plus a responsive profile Knowledge Panel with `"Open to roles"` status.
+  - **Apps Launcher & Account Card:** Google-style Apps grid with quick links to projects, coding profiles, and socials, plus a Profile popover card.
   - **Share & QR Code Modal:** Generates a scannable QR code for either the current page or `abhinavv.xyz` with PNG download, copy-link, and quick social/native share options.
   - **Resume Preview & Download:** Inline PDF preview modal and one-click **Resume Download (PDF)** from the header, footer, search results, profile card, and knowledge panel.
-  - **Showcased Projects:** **IntervueX** (`intervuex.abhinavv.xyz`), **Reviewboxd** (`reviewboxd.abhinavv.xyz`), **VaultX**, and **ThinkX**, each with direct **Live Demo** and **GitHub** links.
+  - **Showcased Projects:** **IntervueX** (`intervuex.abhinavv.xyz`), **Reviewboxd** (`reviewboxd.abhinavv.xyz`), **VaultX** (Ongoing), and **ThinkX** (Ongoing), each with direct **Live Demo** and/or **GitHub** links.
+  - **Mobile-Responsive UI:** Dedicated mobile header with Theme, Share/QR, Apps, and Profile controls, responsive modals/popovers, hidden tab scrollbars, and horizontal heatmap scrolling.
   - **Live Coding Profile Integration:** Connects to the backend API (`/api/stats`) to display real-time contest ratings, solved problem counts, and ranks with manual refresh controls and zero-flicker offline fallback.
 
 ### Running Frontend Locally
@@ -57,6 +60,7 @@ npm run dev
     - `GET /api/stats`: Returns full stats object across all 3 platforms.
     - `GET /api/stats/:platform`: Returns single platform data (`leetcode`, `codechef`, `codeforces`).
     - `POST /api/stats/refresh`: Forces an immediate re-fetch.
+    - `GET /api/github/contributions?y=last&refresh=true`: Returns live GitHub contribution calendar data (2-minute in-memory cache; supports optional `GITHUB_TOKEN` for GraphQL API).
     - `GET /api/health`: Health check endpoint.
 
 ### Running Backend Locally
